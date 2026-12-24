@@ -16,6 +16,16 @@ models:
               arguments:
                 min_value: 0
                 max_value: 40000
+      - name: renewable_energy_pct
+        description: "Renewables as % of total final energy consumption. Null when not reported."
+      - name: renewable_electricity_pct
+        description: "Renewables as % of electricity output. Null when not reported."
+      - name: energy_use_per_capita_kgoe
+        description: "Energy use per person, in kg of oil equivalent. Null when not reported."
+      - name: electricity_access_pct
+        description: "% of the population with access to electricity. Null when not reported."
+      - name: urban_population_pct
+        description: "% of the population living in urban areas. Null when not reported."
 
   - name: dim_country
     description: "Country dimension with latest available profile"

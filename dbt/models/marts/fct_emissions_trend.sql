@@ -16,11 +16,17 @@ with_yoy as (
         country_name,
         reference_year,
         co2_mt,
+        fossil_share,
+
+        gdp_per_capita_usd,
+
+        energy_profile,
+        dbt_updated_at,
+
         co2_mt - lag(co2_mt) over (
             partition by country_code
             order by reference_year
-        )                                       as co2_yoy_change_mt,
-
+        ) as co2_yoy_change_mt,
         safe_divide(
             co2_mt - lag(co2_mt) over (
                 partition by country_code
@@ -30,17 +36,11 @@ with_yoy as (
                 partition by country_code
                 order by reference_year
             )
-        )                                       as co2_yoy_change_pct,
-
-        fossil_share,
+        ) as co2_yoy_change_pct,
         fossil_share - lag(fossil_share) over (
             partition by country_code
             order by reference_year
-        )                                       as fossil_share_yoy_change,
-
-        gdp_per_capita_usd,
-        energy_profile,
-        dbt_updated_at
+        ) as fossil_share_yoy_change
 
     from emissions
 )
