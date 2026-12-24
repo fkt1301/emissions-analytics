@@ -15,31 +15,33 @@ joined as (
         o.gdp_usd,
 
         -- derived
-        case
-            when o.gdp_usd is not null and o.population > 0
-            then o.gdp_usd / o.population
-        end                                         as gdp_per_capita_usd,
-
         o.co2_per_unit_energy,
 
-        -- world bank energy indicators
         w.renewable_energy_pct,
+
+        -- world bank energy indicators
         w.renewable_electricity_pct,
         w.energy_use_per_capita_kgoe,
         w.electricity_access_pct,
         w.urban_population_pct,
-
-        -- energy profile flag — now uses World Bank renewable data when available
         case
-            when coalesce(w.renewable_energy_pct, 0) >= 50  then 'high_renewable'
-            when coalesce(w.renewable_energy_pct, 0) >= 20  then 'transitioning'
-            else                                                  'fossil_dependent'
-        end                                         as energy_profile
+            when o.gdp_usd is not null and o.population > 0
+                then o.gdp_usd / o.population
+        end as gdp_per_capita_usd,
 
-    from owid o
-    left join worldbank w
-        on o.country_code = w.country_code
-        and o.reference_year = w.reference_year
+        -- energy profile flag, uses World Bank renewable data when available
+        case
+            when w.renewable_energy_pct is null then 'unknown'
+            when coalesce(w.renewable_energy_pct, 0) >= 50 then 'high_renewable'
+            when coalesce(w.renewable_energy_pct, 0) >= 20 then 'transitioning'
+            else 'fossil_dependent'
+        end as energy_profile
+
+    from owid as o
+    left join worldbank as w
+        on
+            o.country_code = w.country_code
+            and o.reference_year = w.reference_year
     where o.population > 0
 )
 
