@@ -51,7 +51,7 @@ BigQuery — raw.owid_co2_raw    raw.worldbank_indicators_raw
 
 | Layer | Tool |
 |---|---|
-| Orchestration | Apache Airflow 2.8 |
+| Orchestration | Apache Airflow 2.9 |
 | Transformation | dbt 1.11 (dbt-bigquery) |
 | Warehouse | Google BigQuery |
 | Ingestion | Python + Pandas |

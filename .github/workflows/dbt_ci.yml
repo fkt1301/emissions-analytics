@@ -9,6 +9,8 @@ on:
 jobs:
   dbt-check:
     runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: "3.12"
 
     steps:
       - name: Checkout code

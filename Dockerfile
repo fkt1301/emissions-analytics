@@ -1,4 +1,4 @@
-FROM apache/airflow:2.8.1-python3.11
+FROM apache/airflow:2.9.3-python3.12
 
 # Copy uv binary directly from official image
 COPY --from=ghcr.io/astral-sh/uv:0.10.9 /uv /uvx /bin/
@@ -20,7 +20,7 @@ COPY pyproject.toml uv.lock ./
 
 # Install deps from lockfile into the airflow venv
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-install-project --no-dev
+    /bin/uv sync --frozen --no-install-project --no-dev
 
 USER airflow
 
