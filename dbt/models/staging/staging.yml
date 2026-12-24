@@ -25,6 +25,10 @@ models:
 
   - name: stg_worldbank__indicators
     description: "Cleaned World Bank energy and development indicators. One row per country per year."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country_code, reference_year]
     columns:
       - name: country_code
         tests: [not_null]
