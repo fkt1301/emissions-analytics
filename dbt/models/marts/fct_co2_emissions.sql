@@ -16,8 +16,9 @@ countries as (
 joined as (
     select
         -- keys
-        {{ dbt_utils.generate_surrogate_key(['c.country_code', 'c.reference_year']) }}
-                                                as emission_id,
+        {{ dbt_utils.generate_surrogate_key([
+          'c.country_code', 'c.reference_year'
+          ]) }} as emission_id,
         c.country_code,
         c.country_name,
         c.reference_year,
@@ -27,6 +28,13 @@ joined as (
         c.gdp_usd,
         c.gdp_per_capita_usd,
         c.energy_profile,
+
+        -- energy & development indicators (World Bank)
+        c.renewable_energy_pct,
+        c.renewable_electricity_pct,
+        c.energy_use_per_capita_kgoe,
+        c.electricity_access_pct,
+        c.urban_population_pct,
 
         -- emissions totals
         s.co2_mt,
@@ -48,12 +56,13 @@ joined as (
         s.emissions_trade_gap_mt,
 
         -- metadata
-        current_timestamp()                     as dbt_updated_at
+        current_timestamp() as dbt_updated_at
 
-    from countries c
-    inner join co2_by_source s
-        on c.country_code = s.country_code
-        and c.reference_year = s.reference_year
+    from countries as c
+    inner join co2_by_source as s
+        on
+            c.country_code = s.country_code
+            and c.reference_year = s.reference_year
 )
 
 select * from joined

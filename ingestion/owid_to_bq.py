@@ -3,7 +3,9 @@ import requests
 import pandas as pd
 from google.cloud import bigquery
 
-OWID_CO2_URL = "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv"
+OWID_CO2_URL = (
+    "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv"
+)
 
 PROJECT_ID = os.environ["GCP_PROJECT_ID"]
 DATASET_RAW = os.environ.get("BQ_DATASET_RAW", "raw")
@@ -17,6 +19,7 @@ def extract() -> pd.DataFrame:
     response.raise_for_status()
 
     from io import StringIO
+
     df = pd.read_csv(StringIO(response.text))
     print(f"Downloaded {len(df)} rows, {len(df.columns)} columns")
     return df

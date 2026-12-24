@@ -14,7 +14,9 @@ default_args = {
 # dev = dev_staging, dev_intermediate, dev_marts
 # prod = staging, intermediate, marts
 DBT_TARGET = Variable.get("dbt_target", default_var="prod")
-DBT_BASE = f"cd /opt/airflow/dbt && dbt --target {DBT_TARGET} --profiles-dir /opt/airflow/dbt"
+DBT_BASE = (
+    f"cd /opt/airflow/dbt && dbt --target {DBT_TARGET} --profiles-dir /opt/airflow/dbt"
+)
 
 with DAG(
     dag_id="emissions_analytics_pipeline",
@@ -28,14 +30,18 @@ with DAG(
 
     def ingest_owid():
         import sys
+
         sys.path.insert(0, "/opt/airflow/ingestion")
         from owid_to_bq import run
+
         run()
 
     def ingest_worldbank():
         import sys
+
         sys.path.insert(0, "/opt/airflow/ingestion")
         from worldbank_to_bq import run
+
         run()
 
     ingest_owid_task = PythonOperator(
