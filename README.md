@@ -12,7 +12,7 @@ OWID CO2 Dataset (CSV)          World Bank API
         ▼                               ▼
   Python Ingestion              Python Ingestion
   (owid_to_bq.py)            (worldbank_to_bq.py)
-        │                       incremental load
+        │                               │
         │                               │
         ▼                               ▼
 BigQuery — raw.owid_co2_raw    raw.worldbank_indicators_raw
@@ -64,7 +64,7 @@ BigQuery — raw.owid_co2_raw    raw.worldbank_indicators_raw
 | Source | Dataset | Granularity | Load strategy |
 |---|---|---|---|
 | [Our World in Data](https://github.com/owid/co2-data) | CO2 & energy by country | Country / year | Full refresh |
-| [World Bank API](https://data.worldbank.org) | Energy & development indicators | Country / year | Incremental |
+| [World Bank API](https://data.worldbank.org) | Energy & development indicators | Country / year | Full refresh |
 
 ## dbt Packages
 
@@ -96,7 +96,7 @@ emissions-analytics/
 │   └── dbt_project.yml
 ├── ingestion/
 │   ├── owid_to_bq.py                     # OWID full refresh ingestion
-│   └── worldbank_to_bq.py                # World Bank incremental ingestion
+│   └── worldbank_to_bq.py                # World Bank full refresh ingestion
 ├── .github/
 │   └── workflows/
 │       └── dbt_ci.yml                    # CI pipeline
@@ -218,4 +218,4 @@ Pre-commit hooks (Ruff, sqlfluff for BigQuery SQL, trailing-whitespace/YAML/JSON
 uv run pre-commit install
 ```
 
-Before pushing, `make ci` mirrors what the GitHub Actions workflow checks: installs deps, installs dbt packages, compiles, and runs all dbt tests.
+Before pushing, `make ci` mirrors what the GitHub Actions workflow checks: installs deps, installs dbt packages, builds all models and runs their tests.
