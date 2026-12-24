@@ -1,8 +1,9 @@
 from datetime import datetime, timedelta
+
 from airflow import DAG
 from airflow.models import Variable
-from airflow.operators.python import PythonOperator
 from airflow.operators.bash import BashOperator
+from airflow.operators.python import PythonOperator
 
 default_args = {
     "owner": "olivier",
@@ -15,7 +16,8 @@ default_args = {
 # prod = staging, intermediate, marts
 DBT_TARGET = Variable.get("dbt_target", default_var="prod")
 DBT_BASE = (
-    f"cd /opt/airflow/dbt && dbt --target {DBT_TARGET} --profiles-dir /opt/airflow/dbt"
+    "cd /opt/airflow/dbt && "
+    f"DBT_TARGET={DBT_TARGET} DBT_PROFILES_DIR=/opt/airflow/dbt dbt"
 )
 
 with DAG(

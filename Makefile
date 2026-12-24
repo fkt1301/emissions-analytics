@@ -12,7 +12,7 @@ endif
 
 DBT_LOCAL = cd dbt && ../.venv/bin/dbt
 DBT_LOCAL_ARGS = --profiles-dir .
-DBT_DOCKER = docker compose exec airflow-scheduler bash -c "cd /opt/airflow/dbt && dbt --profiles-dir /opt/airflow/dbt"
+DBT_DOCKER = docker compose exec -w /opt/airflow/dbt -e DBT_PROFILES_DIR=/opt/airflow/dbt airflow-scheduler dbt
 
 help: ## show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' Makefile | \
